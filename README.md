@@ -1,18 +1,49 @@
-# Apprentissage hebdo : un Claude qui apprend de vos corrections
+# Apprentissage hebdo
 
-Un skill Claude pour PM (et tous ceux qui travaillent beaucoup avec Claude).
+**Un skill Claude qui apprend de vos corrections, pour ne plus avoir à dire deux fois la même chose.**
 
-Une fois par semaine, Claude relit vos conversations, repère les moments où vous l'avez corrigé,
-repris ou avez dû réexpliquer, et améliore seul sa configuration pour ne plus refaire la même erreur.
+« Non, plus court. » « Je t'ai déjà dit qu'on vouvoie le client. » « Repars de mon template. »
+Si vous travaillez tous les jours avec Claude, vous corrigez sans doute les mêmes choses d'une semaine
+à l'autre. Chaque correction est une règle qui manque quelque part.
 
-- **Il ajoute au plus 3 règles par semaine**, au bon endroit : votre profil, un projet ou un skill.
-- **Il vérifie la semaine suivante** si elles ont servi : il réécrit celles qui ne marchent pas et
-  retire celles qui sont inutiles.
-- **Il ne touche jamais à vos propres règles**, seulement à celles qu'il a ajoutées (marquées
-  « appris le … »).
-- **Tout est noté** dans `apprentissages.md` : vous pouvez tout relire et tout annuler.
+Une fois par semaine, ce skill relit vos conversations, repère ces corrections et ajoute lui-même la
+règle au bon endroit. La semaine suivante, il vérifie qu'elle a servi.
 
-## Installer
+## Ce que ça donne
+
+Le compte rendu d'une semaine ressemble à ça :
+
+```
+## Semaine du 24/11
+- Ajoutée : « Dans un compte rendu, les décisions d'abord, puis les actions, puis le reste
+  (appris le 2026-11-24) » → projet Comités
+- Ajoutée : « Je suis PM chez <entreprise> ; le produit est … » → profil
+- Réécrite : « Sois concis » → « 5 lignes au plus, sauf si je demande le détail »
+  — parce que « encore trop long », redit le 20/11
+- Retirée : « Toujours proposer 3 options » — inutile, jamais redemandé
+- En attente : tickets Jira demandés 4 fois avec la même trame (vu 4 fois)
+  → candidat pour un skill
+```
+
+## Comment il travaille
+
+1. **Il relit** les conversations des 7 derniers jours.
+2. **Il repère trois signaux** : vos corrections (« non », « pas comme ça », « recommence »), le
+   contexte que vous redonnez d'une conversation à l'autre, et les tâches que vous redemandez avec les
+   mêmes consignes.
+3. **Il juge les règles déjà apprises** : il garde celles qui ont réglé le problème, réécrit celles qui
+   n'ont pas marché, retire celles qui ne servent à rien.
+4. **Il ajoute au plus 3 règles**, chacune à un seul endroit : votre profil, un projet ou un skill.
+   Pourquoi 3 : chaque règle est relue dans toutes vos conversations, et trop de règles se diluent.
+5. **Il note tout** dans `apprentissages.md`.
+
+**Garde-fous :**
+- Il ne touche jamais aux règles que vous avez écrites vous-même, seulement à celles qu'il a ajoutées
+  (marquées « appris le … »).
+- Si une nouvelle règle contredit l'une des vôtres, il ne l'enregistre pas et vous pose la question.
+- Tout est noté : vous pouvez tout relire et tout annuler.
+
+## Installer (2 minutes)
 
 **App Claude (web, bureau)**
 1. Paramètres → Capacités : activez « Rechercher et référencer les conversations » et la mémoire.
@@ -20,9 +51,7 @@ repris ou avez dû réexpliquer, et améliore seul sa configuration pour ne plus
 
 **Claude Code** : copiez le dossier [`apprentissage-hebdo/`](apprentissage-hebdo) dans `~/.claude/skills/`.
 
-## Lancer
-
-Écrivez : « fais mon apprentissage de la semaine ». Le meilleur moment est le début de votre nouveau
+Puis écrivez : « fais mon apprentissage de la semaine ». Le bon moment est le début de votre nouveau
 cycle de tokens.
 
 ## Le rendre automatique
@@ -30,8 +59,8 @@ cycle de tokens.
 Créez une tâche planifiée **locale** et hebdomadaire dans l'app Claude de bureau, avec la consigne
 « fais mon apprentissage de la semaine » :
 
-- **Claude Code dans l'app de bureau** : Scheduled → New task → Local. Elle lit vos conversations sur
-  votre ordinateur ; elle tourne quand l'app est ouverte, sinon au lancement suivant.
+- **Claude Code dans l'app de bureau** : Scheduled → New task → Local. Elle tourne quand l'app est
+  ouverte, sinon au lancement suivant.
 - **Cowork** : tâche planifiée hebdomadaire. Faites d'abord un essai à la main pour vérifier qu'elle
   voit vos conversations.
 - **Terminal seul** : une ligne de `crontab -e` :
@@ -39,11 +68,28 @@ Créez une tâche planifiée **locale** et hebdomadaire dans l'app Claude de bur
 
 Évitez une tâche **cloud** : elle tourne sur une autre machine et ne voit pas vos conversations.
 
-## Ce qui reste sur votre machine
+**Dans l'app Claude**, il enregistre dans la mémoire. Il ne peut pas modifier les instructions de
+votre profil ou d'un projet : pour celles-là, il vous donne le texte à coller.
 
-Dans Claude Code, `scripts/extraire.py` lit vos conversations en local (`~/.claude/projects/`), sans
-dépendance et sans rien envoyer ailleurs. Il ne garde que les messages que vous avez tapés.
+## Vos données
 
-## Licence
+Dans Claude Code, [`scripts/extraire.py`](apprentissage-hebdo/scripts/extraire.py) lit vos
+conversations sur votre ordinateur (`~/.claude/projects/`) et ne garde que les messages que vous avez
+tapés. Pas de dépendance, rien n'est envoyé ailleurs. Dans l'app, il passe par la recherche de
+conversations de Claude.
 
-MIT. Retours et améliorations bienvenus en issue ou en PR.
+## D'où ça vient
+
+J'utilise une version plus complète de cette routine chaque semaine pour mes propres outils, et c'est
+l'étape qui rapporte le plus. Pendant la formation PM de [Noé](https://www.noe.pm), un échange sur
+la confiance qu'on peut accorder aux résultats de l'IA m'a donné envie d'en faire une version simple à
+installer, en cadeau pour la promo.
+
+Vous l'avez essayé ? Une issue pour dire ce qui a marché ou coincé m'aide beaucoup.
+
+---
+
+Julien Decoen, Product Engineer full-stack | IA & Automatisation. Je cherche où l'IA fait vraiment
+gagner du temps dans un métier, et je le construis. [juliendecoen.com](https://www.juliendecoen.com)
+
+Licence MIT.
