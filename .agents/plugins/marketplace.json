@@ -1,0 +1,20 @@
+{
+  "name": "julien-decoen",
+  "interface": {
+    "displayName": "Julien Decoen"
+  },
+  "plugins": [
+    {
+      "name": "say-it-once",
+      "source": {
+        "source": "local",
+        "path": "./plugins/say-it-once"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

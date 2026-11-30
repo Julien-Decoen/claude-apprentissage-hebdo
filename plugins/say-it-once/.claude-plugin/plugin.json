@@ -1,0 +1,20 @@
+{
+  "name": "say-it-once",
+  "version": "1.0.0",
+  "description": "Once a week, rereads your conversations, spots your corrections and adds the missing rule in the right place, so you only say it once.",
+  "author": {
+    "name": "Julien Decoen",
+    "url": "https://www.juliendecoen.com"
+  },
+  "homepage": "https://github.com/Julien-Decoen/say-it-once",
+  "repository": "https://github.com/Julien-Decoen/say-it-once",
+  "license": "MIT",
+  "keywords": [
+    "learning",
+    "memory",
+    "corrections",
+    "productivity",
+    "claude-md",
+    "agents-md"
+  ]
+}
