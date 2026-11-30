@@ -15,7 +15,9 @@ not be technical.
 2. Run a first learning pass on the last 30 days right away: read the installed `SKILL.md`
    (`~/.claude/plugins/cache/julien-decoen/say-it-once/*/skills/say-it-once/SKILL.md`,
    or `~/.claude/skills/say-it-once/SKILL.md`) and follow it, with `--days 30` in step 1.
-3. Offer to make it automatic, every Monday at 9 am:
+3. Offer to make it automatic once a week, just after their weekly usage limit resets, when their
+   quota is fresh: ask for the reset day and time shown by `/usage` (or Settings → Usage in the app),
+   otherwise default to Monday at 9 am:
    - in the desktop app: create a local, weekly scheduled task with the instruction "run my weekly
      learning", if you have the tool for it; otherwise, give the path Scheduled → New task → Local;
    - in a terminal only, and only if the person says yes, a `crontab -e` line. First copy the
@@ -25,8 +27,9 @@ not be technical.
      `/Users/ana/.claude/say-it-once-extract.py`, no `~`, no `*`). Rights are limited to that one
      script and to the files the skill may write:
      `0 9 * * 1 cd ~ && <claude> -p "run my weekly learning, with the script python3 <script>" --allowedTools "Read,Task,Bash(python3 <script> *),Write(~/.claude/CLAUDE.md),Edit(~/.claude/CLAUDE.md),Write(~/.claude/say-it-once.md),Edit(~/.claude/say-it-once.md),Write(~/.claude/skills/*/SKILL.md),Edit(~/.claude/skills/*/SKILL.md),Write(**/CLAUDE.md),Edit(**/CLAUDE.md),Write(**/CLAUDE.local.md),Edit(**/CLAUDE.local.md)"`
-     Run the command once by hand to check it works, and say that cron doesn't catch up on a Monday
-     when the computer was off: the app's scheduled task is more reliable;
+     Replace `0 9 * * 1` with the chosen time (minute, hour, `*`, `*`, weekday with Sunday = 0). Run the
+     command once by hand to check it works, and say that cron doesn't catch up on a run missed
+     while the computer was off: the app's scheduled task is more reliable;
    - never a cloud task: it can't see the conversations.
 4. End in three lines: what is installed, what the first pass found, and when it will run again.
 
@@ -41,8 +44,9 @@ not be technical.
 2. Run a first learning pass on the last 30 days right away: read the installed `SKILL.md`
    (`~/.codex/plugins/cache/julien-decoen/say-it-once/*/skills/say-it-once/SKILL.md`,
    or `~/.agents/skills/say-it-once/SKILL.md`) and follow it, with `--tool codex --days 30` in step 1.
-3. Offer to make it automatic, every Monday at 9 am, with a weekly scheduled task in the Codex app, in
-   local mode, with the instruction "run my weekly learning". Don't set up a `cron` line for Codex:
+3. Offer to make it automatic once a week, just after their weekly usage limit resets, when their
+   quota is fresh (ask for the reset day and time shown by `/status`, otherwise default to Monday at
+   9 am), with a weekly scheduled task in the Codex app, in local mode, with the instruction "run my weekly learning". Don't set up a `cron` line for Codex:
    running it unattended would give it write access to its own configuration. Never a cloud task: it
    can't see the conversations.
 4. End in three lines, as above.

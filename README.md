@@ -54,10 +54,10 @@ A weekly report looks like this:
 In **Claude Code** or **Codex** (terminal or desktop app), paste:
 
 ```
-Install the say-it-once skill by following https://github.com/Julien-Decoen/say-it-once/blob/main/AGENTS.md, run a first learning pass, then schedule it every Monday.
+Install the say-it-once skill by following https://github.com/Julien-Decoen/say-it-once/blob/main/AGENTS.md, run a first learning pass, then schedule it every week.
 ```
 
-The assistant installs the skill, runs a first pass on your last 30 days, and offers to schedule it.
+The assistant installs the skill, runs a first pass on your last 30 days, and offers to schedule it every week, just after your usage limit resets, when your quota is fresh.
 
 ### One command
 
@@ -90,7 +90,7 @@ Create a **local**, weekly scheduled task, with the instruction "run my weekly l
 - **Codex app**: weekly scheduled task in local mode.
 - **Claude Code in a terminal only**: ask the assistant to prepare the `cron` line; it follows
   [AGENTS.md](AGENTS.md), which limits its rights to the files it has to write. Cron doesn't catch up
-  on a Monday when the computer was off; the skill notices and rereads from its last run.
+  on a week when the computer was off; the skill notices and rereads from its last run.
 
 Avoid a **cloud** task: it runs on another machine and can't see your conversations.
 

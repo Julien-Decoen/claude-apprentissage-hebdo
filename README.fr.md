@@ -57,11 +57,12 @@ marque « learned » restent en anglais, pour qu'il les retrouve d'une semaine �
 Dans **Claude Code** ou **Codex** (terminal ou app de bureau), collez :
 
 ```
-Installe le skill say-it-once en suivant https://github.com/Julien-Decoen/say-it-once/blob/main/AGENTS.md, lance un premier apprentissage, puis programme-le chaque lundi.
+Installe le skill say-it-once en suivant https://github.com/Julien-Decoen/say-it-once/blob/main/AGENTS.md, lance un premier apprentissage, puis programme-le chaque semaine.
 ```
 
 L'assistant installe le skill, fait un premier apprentissage sur vos 30 derniers jours, et vous
-propose de le programmer.
+propose de le programmer chaque semaine, juste après la réinitialisation de votre quota, quand il
+est frais.
 
 ### En une commande
 
@@ -95,7 +96,7 @@ la semaine » :
 - **App Codex** : tâche planifiée hebdomadaire en mode local.
 - **Claude Code en terminal seul** : demandez à l'assistant de préparer la ligne `cron` ; il suit
   [AGENTS.md](AGENTS.md), qui limite ses droits aux fichiers qu'il doit écrire. Cron ne rattrape pas
-  un lundi où l'ordinateur était éteint ; le skill le remarque et relit alors depuis son dernier passage.
+  une semaine où l'ordinateur était éteint ; le skill le remarque et relit alors depuis son dernier passage.
 
 Évitez une tâche **cloud** : elle tourne sur une autre machine et ne voit pas vos conversations.
 
