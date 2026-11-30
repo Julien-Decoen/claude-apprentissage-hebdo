@@ -1,0 +1,15 @@
+{
+  "name": "julien-decoen",
+  "description": "Julien Decoen's skills for Claude Code and Codex.",
+  "owner": {
+    "name": "Julien Decoen",
+    "url": "https://www.juliendecoen.com"
+  },
+  "plugins": [
+    {
+      "name": "say-it-once",
+      "source": "./plugins/say-it-once",
+      "description": "Once a week, rereads your conversations, spots your corrections and adds the missing rule in the right place, so you only say it once."
+    }
+  ]
+}
